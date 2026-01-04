@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ستارے والا تعلیم - Urdu Alphabet Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #6B46C1;
+            --deep-purple: #2E0249;
+            --accent-gold: #F59E0B;
+            --accent-pink: #EC4899;
+            --accent-cyan: #06B6D4;
+            --accent-green: #10B981;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Nunito', 'Noto Nastaliq Urdu', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Animated Background */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(180deg, rgba(46, 2, 73, 0.9) 0%, transparent 100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-pink) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: pulse-glow 2s infinite;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 50px rgba(245, 158, 11, 0.8); transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-pink), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .stars-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--glass-bg);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .star-icon {
+            font-size: 28px;
+            animation: spin 4s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .star-count {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Title Section */
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+            100% { filter: brightness(1); }
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        /* Alphabet Grid */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .letter-card {
+            aspect-ratio: 1;
+            background: var(--glass-bg);
+            border-radius: 24px;
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .letter-card:hover::before {
+            opacity: 1;
+            animation: rotate-glow 4s infinite linear;
+        }
+
+        @keyframes rotate-glow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .letter-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+        }
+
+        .letter-card:active {
+            transform: scale(0.95);
+        }
+
+        .letter-urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 56px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            line-height: 1;
+        }
+
+        .letter-name {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .letter-star {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 24px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .letter-card.completed .letter-star {
+            opacity: 1;
+            transform: scale(1);
+            animation: star-pop 0.5s ease;
+        }
+
+        @keyframes star-pop {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 40px;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .progress-text {
+            font-size: 18px;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            height: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-pink), var(--accent-cyan));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: progress-shine 2s infinite;
+        }
+
+        @keyframes progress-shine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        /* Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(46, 2, 73, 0.95) 0%, rgba(107, 70, 193, 0.95) 100%);
+            border-radius: 40px;
+            padding: 40px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 3px solid var(--glass-border);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--glass-border);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .modal-letter-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .modal-letter {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 180px;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 10px 30px rgba(245, 158, 11, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-letter:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.8));
+        }
+
+        .modal-letter-name {
+            font-size: 28px;
+            color: var(--accent-cyan);
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .sound-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-pink) 100%);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .sound-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.6);
+        }
+
+        .sound-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Words Section */
+        .words-section {
+            margin-top: 30px;
+        }
+
+        .words-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .words-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .word-card {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            padding: 25px;
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .word-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+        }
+
+        .word-card:active {
+            transform: scale(0.98);
+        }
+
+        .word-emoji {
+            font-size: 80px;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .word-card:hover .word-emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .word-urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 42px;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .word-english {
+            font-size: 22px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .word-meaning {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        .word-sound-btn {
+            margin-top: 15px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-green) 100%);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word-sound-btn:hover {
+            transform: scale(1.2);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Navigation Arrows */
+        .nav-arrows {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .nav-arrow {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 3px solid var(--glass-border);
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-arrow:hover {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
+            border-color: var(--accent-pink);
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.5);
+        }
+
+        .nav-arrow:active {
+            transform: scale(0.95);
+        }
+
+        .nav-arrow.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Confetti Effect */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall 4s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sound Wave Animation */
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 30px;
+        }
+
+        .wave-bar {
+            width: 4px;
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            animation: wave 0.5s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) { animation-delay: 0s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        .sound-wave.hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: linear-gradient(0deg, rgba(46, 2, 73, 0.9) 0%, transparent 100%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .control-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 20px;
+            }
+
+            .stars-counter {
+                padding: 8px 15px;
+            }
+
+            .star-count {
+                font-size: 20px;
+            }
+
+            .main-title {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .alphabet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 12px;
+                padding: 10px;
+            }
+
+            .letter-urdu {
+                font-size: 42px;
+            }
+
+            .letter-name {
+                font-size: 12px;
+            }
+
+            .modal-content {
+                padding: 25px;
+                margin: 10px;
+                border-radius: 25px;
+            }
+
+            .modal-letter {
+                font-size: 120px;
+            }
+
+            .modal-letter-name {
+                font-size: 22px;
+            }
+
+            .words-container {
+                grid-template-columns: 1fr;
+            }
+
+            .word-emoji {
+                font-size: 60px;
+            }
+
+            .word-urdu {
+                font-size: 36px;
+            }
+
+            .word-english {
+                font-size: 20px;
+            }
+
+            .nav-arrow {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .alphabet-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .letter-urdu {
+                font-size: 36px;
+            }
+        }
+
+        /* Celebration Animation */
+        .celebration-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            z-index: 3000;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .celebration-overlay.active {
+            animation: celebrate 1.5s ease-out forwards;
+        }
+
+        @keyframes celebrate {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+
+        /* Bounce animation for interactive elements */
+        .bounce {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-20px); }
+            50% { transform: translateY(-10px); }
+            70% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay">⭐</div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <div class="logo-text">اردو سیکھیں</div>
+        </div>
+        <div class="header-controls">
+            <div class="stars-counter">
+                <span class="star-icon">⭐</span>
+                <span class="star-count" id="starCount">0</span>
+            </div>
+            <button class="control-btn" id="soundToggle" title="Toggle Sound">🔊</button>
+            <button class="control-btn" id="infoBtn" title="How to Use">❓</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <section class="title-section">
+            <h1 class="main-title">اردو حروفِ تہجی</h1>
+            <p class="subtitle">کھیتے ہوئے اردو سیکھیں - Learn Urdu While Playing!</p>
+        </section>
+
+        <!-- Alphabet Grid -->
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <span class="progress-title">آپ کی پیش رفت - Your Progress</span>
+                <span class="progress-text" id="progressText">0 / 39</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            
+            <div class="modal-letter-section">
+                <div class="modal-letter" id="modalLetter" onclick="playLetterSound()"></div>
+                <div class="modal-letter-name" id="modalLetterName"></div>
+                <button class="sound-btn" onclick="playLetterSound()">
+                    <span>🔊</span>
+                    <span>سنیں - Listen</span>
+                    <div class="sound-wave hidden" id="letterWave">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </button>
+            </div>
+
+            <section class="words-section">
+                <h2 class="words-title">اُن الفاظ کو سیکھیں جو اس حرف سے بنتے ہیں</h2>
+                <div class="words-container" id="wordsContainer"></div>
+            </section>
+
+            <div class="nav-arrows">
+                <button class="nav-arrow disabled" id="prevLetter">◀</button>
+                <button class="nav-arrow disabled" id="nextLetter">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🌟 ستارے والا تعلیم - Made with Love for Little Learners 🌟</p>
+    </footer>
+
+    <script>
+        // Urdu Alphabet Data with Words, Pictures, and Meanings
+        const urduAlphabet = [
+            {
+                letter: 'ا',
+                name: 'Alif',
+                words: [
+                    { urdu: 'انار', english: 'Anar', meaning: 'Pomegranate', emoji: '🍎', sound: 'anar' },
+                    { urdu: 'اختر', english: 'Akhtar', meaning: 'Star', emoji: '⭐', sound: 'akhtar' },
+                    { urdu: 'انگلی', english: 'Ungli', meaning: 'Finger', emoji: '👆', sound: 'ungli' }
+                ]
+            },
+            {
+                letter: 'ب',
+                name: 'Bay',
+                words: [
+                    { urdu: 'بلی', english: 'Billi', meaning: 'Cat', emoji: '🐱', sound: 'billi' },
+                    { urdu: 'بھیڑ', english: 'Bheer', meaning: 'Sheep', emoji: '🐑', sound: 'bheer' },
+                    { urdu: 'برف', english: 'Barf', meaning: 'Snow', emoji: '❄️', sound: 'barf' }
+                ]
+            },
+            {
+                letter: 'پ',
+                name: 'Pay',
+                words: [
+                    { urdu: 'پانی', english: 'Paani', meaning: 'Water', emoji: '💧', sound: 'paani' },
+                    { urdu: 'پرندہ', english: 'Parinda', meaning: 'Bird', emoji: '🐦', sound: 'parinda' },
+                    { urdu: 'پھول', english: 'Phool', meaning: 'Flower', emoji: '🌸', sound: 'phool' }
+                ]
+            },
+            {
+                letter: 'ت',
+                name: 'Tay',
+                words: [
+                    { urdu: 'تیل', english: 'Tail', meaning: 'Oil', emoji: '🫒', sound: 'tail' },
+                    { urdu: 'تل', english: 'Til', meaning: 'Sesame', emoji: '⚫', sound: 'til' },
+                    { urdu: 'تھم', english: 'Tham', meaning: 'Stop', emoji: '✋', sound: 'tham' }
+                ]
+            },
+            {
+                letter: 'ٹ',
+                name: 'Tay with Taa',
+                words: [
+                    { urdu: 'ٹالو', english: 'Taalo', meaning: 'Drum', emoji: '🥁', sound: 'taalo' },
+                    { urdu: 'ٹماٹر', english: 'Tamatar', meaning: 'Tomato', emoji: '🍅', sound: 'tamatar' },
+                    { urdu: 'ٹانگ', english: 'Taang', meaning: 'Leg', emoji: '🦵', sound: 'taang' }
+                ]
+            },
+            {
+                letter: 'ث',
+                name: 'Say',
+                words: [
+                    { urdu: 'ثابت', english: 'Saabit', meaning: 'Fixed', emoji: '📌', sound: 'saabit' },
+                    { urdu: 'ثمرہ', english: 'Samra', meaning: 'Fruit', emoji: '🍇', sound: 'samra' },
+                    { urdu: 'سیارہ', english: 'Sayyaara', meaning: 'Planet', emoji: '🌍', sound: 'sayyaara' }
+                ]
+            },
+            {
+                letter: 'ج',
+                name: 'Jeem',
+                words: [
+                    { urdu: 'جگر', english: 'Jigar', meaning: 'Liver', emoji: '🔴', sound: 'jigar' },
+                    { urdu: 'جیب', english: 'Jaeb', meaning: 'Pocket', emoji: '👖', sound: 'jaeb' },
+                    { urdu: 'جھاڑی', english: 'Jhaari', meaning: 'Bush', emoji: '🌿', sound: 'jhaari' }
+                ]
+            },
+            {
+                letter: 'چ',
+                name: 'Chay',
+                words: [
+                    { urdu: 'چائے', english: 'Chaay', meaning: 'Tea', emoji: '☕', sound: 'chaay' },
+                    { urdu: 'چھوٹا', english: 'Chhota', meaning: 'Small', emoji: '👶', sound: 'chhota' },
+                    { urdu: 'چاند', english: 'Chaand', meaning: 'Moon', emoji: '🌙', sound: 'chaand' }
+                ]
+            },
+            {
+                letter: 'ح',
+                name: 'Ha',
+                words: [
+                    { urdu: 'حلقہ', english: 'Halqa', meaning: 'Ring', emoji: '⭕', sound: 'halqa' },
+                    { urdu: 'حلوہ', english: 'Halwa', meaning: 'Sweet Dish', emoji: '🍯', sound: 'halwa' },
+                    { urdu: 'حنا', english: 'Hina', meaning: 'Mehndi', emoji: '🩸', sound: 'hina' }
+                ]
+            },
+            {
+                letter: 'خ',
+                name: 'Khay',
+                words: [
+                    { urdu: 'خوبانی', english: 'Khubani', meaning: 'Apricot', emoji: '🍑', sound: 'khubani' },
+                    { urdu: 'خرگوش', english: 'Khargoosh', meaning: 'Rabbit', emoji: '🐰', sound: 'khargoosh' },
+                    { urdu: 'خواب', english: 'Khwab', meaning: 'Dream', emoji: '💭', sound: 'khwab' }
+                ]
+            },
+            {
+                letter: 'د',
+                name: 'Dal',
+                words: [
+                    { urdu: 'دودھ', english: 'Doodh', meaning: 'Milk', emoji: '🥛', sound: 'doodh' },
+                    { urdu: 'دریا', english: 'Darya', meaning: 'River', emoji: '🌊', sound: 'darya' },
+                    { urdu: 'دوست', english: 'Dost', meaning: 'Friend', emoji: '👫', sound: 'dost' }
+                ]
+            },
+            {
+                letter: 'ڈ',
+                name: 'Dal with Taa',
+                words: [
+                    { urdu: 'ڈاکیا', english: 'Daakiya', meaning: 'Postman', emoji: '📬', sound: 'daakiya' },
+                    { urdu: 'ڈول', english: 'Dool', meaning: 'Bucket', emoji: '🪣', sound: 'dool' },
+                    { urdu: 'ڈرامہ', english: 'Draama', meaning: 'Drama', emoji: '🎭', sound: 'draama' }
+                ]
+            },
+            {
+                letter: 'ذ',
+                name: 'Zal',
+                words: [
+                    { urdu: 'ذکر', english: 'Zikar', meaning: 'Mention', emoji: '📝', sound: 'zikar' },
+                    { urdu: 'ذراع', english: 'Zuraa', meaning: 'Arm', emoji: '💪', sound: 'zuraa' },
+                    { urdu: 'زريں', english: 'Zareen', meaning: 'Golden', emoji: '🥇', sound: 'zareen' }
+                ]
+            },
+            {
+                letter: 'ر',
+                name: 'Ray',
+                words: [
+                    { urdu: 'روٹی', english: 'Roti', meaning: 'Bread', emoji: '🫓', sound: 'roti' },
+                    { urdu: 'رنگ', english: 'Rang', meaning: 'Color', emoji: '🎨', sound: 'rang' },
+                    { urdu: 'رشتہ', english: 'Rishta', meaning: 'Relation', emoji: '👨‍👩‍👧', sound: 'rishta' }
+                ]
+            },
+            {
+                letter: 'ڑ',
+                name: 'Ray with Taa',
+                words: [
+                    { urdu: 'ڑنگھ', english: 'Rangh', meaning: 'Walk', emoji: '🚶', sound: 'rangh' },
+                    { urdu: 'کڑا', english: 'Karra', meaning: 'Iron', emoji: '🔩', sound: 'karra' },
+                    { urdu: 'گڑ', english: 'Gur', meaning: 'Jaggery', emoji: '🧉', sound: 'gur' }
+                ]
+            },
+            {
+                letter: 'ز',
+                name: 'Zay',
+                words: [
+                    { urdu: 'زرد', english: 'Zard', meaning: 'Yellow', emoji: '🟡', sound: 'zard' },
+                    { urdu: 'زرافہ', english: 'Zaraafa', meaning: 'Giraffe', emoji: '🦒', sound: 'zaraafa' },
+                    { urdu: 'زیور', english: 'Zevar', meaning: 'Jewelry', emoji: '💍', sound: 'zevar' }
+                ]
+            },
+            {
+                letter: 'س',
+                name: 'Seen',
+                words: [
+                    { urdu: 'سیب', english: 'Saeb', meaning: 'Apple', emoji: '🍎', sound: 'saeb' },
+                    { urdu: 'ستارہ', english: 'Sitara', meaning: 'Star', emoji: '🌟', sound: 'sitara' },
+                    { urdu: 'سمندر', english: 'Samandar', meaning: 'Ocean', emoji: '🌊', sound: 'samandar' }
+                ]
+            },
+            {
+                letter: 'ش',
+                name: 'Shin',
+                words: [
+                    { urdu: 'شیر', english: 'Sher', meaning: 'Lion', emoji: '🦁', sound: 'sher' },
+                    { urdu: 'شکر', english: 'Shakar', meaning: 'Sugar', emoji: '🍚', sound: 'shakar' },
+                    { urdu: 'شنک', english: 'Shank', meaning: 'Conch', emoji: '🐚', sound: 'shank' }
+                ]
+            },
+            {
+                letter: 'ص',
+                name: 'Swad',
+                words: [
+                    { urdu: 'صدمہ', english: 'Sadma', meaning: 'Shock', emoji: '😱', sound: 'sadma' },
+                    { urdu: 'صلیب', english: 'Salib', meaning: 'Cross', emoji: '✝️', sound: 'salib' },
+                    { urdu: 'صنوبر', english: 'Sanober', meaning: 'Cypress', emoji: '🌲', sound: 'sanober' }
+                ]
+            },
+            {
+                letter: 'ض',
+                name: 'Zwad',
+                words: [
+                    { urdu: 'ضرب', english: 'Zarb', meaning: 'Hit', emoji: '👊', sound: 'zarb' },
+                    { urdu: 'ضمیر', english: 'Zameer', meaning: 'Conscience', emoji: '💭', sound: 'zameer' },
+                    { urdu: 'طوطا', english: 'Tota', meaning: 'Parrot', emoji: '🦜', sound: 'tota' }
+                ]
+            },
+            {
+                letter: 'ط',
+                name: 'Toe',
+                words: [
+                    { urdu: 'طبیب', english: 'Tabeeb', meaning: 'Doctor', emoji: '👨‍⚕️', sound: 'tabeeb' },
+                    { urdu: 'طلائی', english: 'Tilaai', meaning: 'Golden', emoji: '🥇', sound: 'tilaai' },
+                    { urdu: 'طوفان', english: 'Toofan', meaning: 'Storm', emoji: '🌪️', sound: 'toofan' }
+                ]
+            },
+            {
+                letter: 'ظ',
+                name: 'Zoe',
+                words: [
+                    { urdu: 'ظلم', english: 'Zulm', meaning: 'Injustice', emoji: '😠', sound: 'zulm' },
+                    { urdu: 'ظریف', english: 'Zarif', meaning: 'Witty', emoji: '😄', sound: 'zarif' },
+                    { urdu: 'نظر', english: 'Nazar', meaning: 'Sight', emoji: '👁️', sound: 'nazar' }
+                ]
+            },
+            {
+                letter: 'ع',
+                letterAlt: 'غ',
+                name: 'Ain',
+                words: [
+                    { urdu: 'عینک', english: 'Aankh', meaning: 'Glasses', emoji: '👓', sound: 'aankh' },
+                    { urdu: 'انگور', english: 'Angoor', meaning: 'Grapes', emoji: '🍇', sound: 'angoor' },
+                    { urdu: 'عدالت', english: 'Adaalat', meaning: 'Court', emoji: '⚖️', sound: 'adaalat' }
+                ]
+            },
+            {
+                letter: 'غ',
+                name: 'Ghain',
+                words: [
+                    { urdu: 'غذاء', english: 'Ghaaza', meaning: 'Food', emoji: '🍽️', sound: 'ghaaza' },
+                    { urdu: 'غزل', english: 'Ghazal', meaning: 'Poetry', emoji: '📖', sound: 'ghazal' },
+                    { urdu: 'غرق', english: 'Gharaq', meaning: 'Drowning', emoji: '🏊', sound: 'gharaq' }
+                ]
+            },
+            {
+                letter: 'ف',
+                name: 'Fay',
+                words: [
+                    { urdu: 'فیل', english: 'Fil', meaning: 'Elephant', emoji: '🐘', sound: 'fil' },
+                    { urdu: 'فصل', english: 'Fasl', meaning: 'Season', emoji: '🌾', sound: 'fasl' },
+                    { urdu: 'فون', english: 'Fon', meaning: 'Phone', emoji: '📱', sound: 'fon' }
+                ]
+            },
+            {
+                letter: 'ق',
+                letterAlt: 'ق',
+                name: 'Qaf',
+                words: [
+                    { urdu: 'قلم', english: 'Qalam', meaning: 'Pen', emoji: '✒️', sound: 'qalam' },
+                    { urdu: 'قیس', english: 'Qais', meaning: 'Flame', emoji: '🔥', sound: 'qais' },
+                    { urdu: 'قوس', english: 'Qaus', meaning: 'Rainbow', emoji: '🌈', sound: 'qaus' }
+                ]
+            },
+            {
+                letter: 'ک',
+                name: 'Kaf',
+                words: [
+                    { urdu: 'کتاب', english: 'Kitaab', meaning: 'Book', emoji: '📚', sound: 'kitaab' },
+                    { urdu: 'کتھا', english: 'Katha', meaning: 'Story', emoji: '📖', sound: 'katha' },
+                    { urdu: 'کمر', english: 'Kamar', meaning: 'Waist', emoji: '🧘', sound: 'kamar' }
+                ]
+            },
+            {
+                letter: 'گ',
+                name: 'Gaf',
+                words: [
+                    { urdu: 'گھر', english: 'Ghar', meaning: 'House', emoji: '🏠', sound: 'ghar' },
+                    { urdu: 'گلاب', english: 'Gulab', meaning: 'Rose', emoji: '🌹', sound: 'gulab' },
+                    { urdu: 'گاڑی', english: 'Gaadi', meaning: 'Car', emoji: '🚗', sound: 'gaadi' }
+                ]
+            },
+            {
+                letter: 'ل',
+                name: 'Lam',
+                words: [
+                    { urdu: 'لکڑی', english: 'Lakri', meaning: 'Wood', emoji: '🪵', sound: 'lakri' },
+                    { urdu: 'لومڑی', english: 'Lomri', meaning: 'Fox', emoji: '🦊', sound: 'lomri' },
+                    { urdu: 'لسی', english: 'Lassi', meaning: 'Yogurt Drink', emoji: '🥛', sound: 'lassi' }
+                ]
+            },
+            {
+                letter: 'م',
+                name: 'Mim',
+                words: [
+                    { urdu: 'مکھی', english: 'Makhi', meaning: 'Fly', emoji: '🪰', sound: 'makhi' },
+                    { urdu: 'مہمان', english: 'Mehman', meaning: 'Guest', emoji: '👋', sound: 'mehman' },
+                    { urdu: 'مریخ', english: 'Mirik', meaning: 'Mars', emoji: '🔴', sound: 'mirik' }
+                ]
+            },
+            {
+                letter: 'ن',
+                name: 'Noon',
+                words: [
+                    { urdu: 'ناریل', english: 'Naaril', meaning: 'Coconut', emoji: '🥥', sound: 'naaril' },
+                    { urdu: 'نیلہ', english: 'Neela', meaning: 'Blue', emoji: '🔵', sound: 'neela' },
+                    { urdu: 'نہر', english: 'Nehr', meaning: 'Canal', emoji: '🏞️', sound: 'nehr' }
+                ]
+            },
+            {
+                letter: 'و',
+                name: 'Wao',
+                words: [
+                    { urdu: 'وارد', english: 'Waarid', meaning: 'Incoming', emoji: '📥', sound: 'waarid' },
+                    { urdu: 'وزیر', english: 'Wazir', meaning: 'Minister', emoji: '👔', sound: 'wazir' },
+                    { urdu: 'ودھ', english: 'Wadh', meaning: 'More', emoji: '➕', sound: 'wadh' }
+                ]
+            },
+            {
+                letter: 'ہ',
+                letterAlt: 'ھ',
+                name: 'He',
+                words: [
+                    { urdu: 'ہاتھ', english: 'Haath', meaning: 'Hand', emoji: '✋', sound: 'haath' },
+                    { urdu: 'ہتھیلی', english: 'Hateli', meaning: 'Palm', emoji: '🖐️', sound: 'hateli' },
+                    { urdu: 'ہلکا', english: 'Halka', meaning: 'Light', emoji: '🎈', sound: 'halka' }
+                ]
+            },
+            {
+                letter: 'ی',
+                name: 'Ye',
+                words: [
+                    { urdu: 'یاقوت', english: 'Yaaqoot', meaning: 'Ruby', emoji: '🔴', sound: 'yaaqoot' },
+                    { urdu: 'یوں', english: 'Yun', meaning: 'Thus', emoji: '✔️', sound: 'yun' },
+                    { urdu: 'یاد', english: 'Yaad', meaning: 'Memory', emoji: '💝', sound: 'yaad' }
+                ]
+            },
+            {
+                letter: 'ے',
+                name: 'Ye with Hamza',
+                words: [
+                    { urdu: 'ہے', english: 'Hai', meaning: 'Is/Exists', emoji: '✅', sound: 'hai' },
+                    { urdu: 'سویرے', english: 'Saire', meaning: 'Morning', emoji: '🌅', sound: 'saire' },
+                    { urdu: 'بڑھیا', english: 'Barhiya', meaning: 'Aunt', emoji: '👩', sound: 'barhiya' }
+                ]
+            },
+            {
+                letter: 'ئ',
+                name: 'Hamza',
+                words: [
+                    { urdu: 'ائین', english: 'Aain', meaning: 'Constitution', emoji: '📜', sound: 'aain' },
+                    { urد: 'ابن', english: 'Ibn', meaning: 'Son', emoji: '👦', sound: 'ibn' },
+                    { urdu: 'است', english: 'Ast', meaning: 'Is', emoji: '❓', sound: 'ast' }
+                ]
+            }
+        ];
+
+        // State
+        let currentLetterIndex = 0;
+        let completedLetters = new Set();
+        let soundEnabled = true;
+        let totalStars = 0;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            renderAlphabetGrid();
+            loadProgress();
+            setupEventListeners();
+            speak('اردو حروفِ تہجی سیکھنے کا خوش آمدید۔ اپنے پسندیدہ حرف پر کلک کریں۔');
+        });
+
+        // Create Stars Background
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 100;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(star);
+            }
+        }
+
+        // Render Alphabet Grid
+        function renderAlphabetGrid() {
+            const grid = document.getElementById('alphabetGrid');
+            grid.innerHTML = '';
+
+            urduAlphabet.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.innerHTML = `
+                    <span class="letter-urdu">${item.letter}</span>
+                    <span class="letter-name">${item.name}</span>
+                    <span class="letter-star">⭐</span>
+                `;
+                card.addEventListener('click', () => openModal(index));
+                grid.appendChild(card);
+            });
+        }
+
+        // Open Modal
+        function openModal(index) {
+            currentLetterIndex = index;
+            const item = urduAlphabet[index];
+            
+            document.getElementById('modalLetter').textContent = item.letter;
+            document.getElementById('modalLetterName').textContent = item.name;
+            
+            // Render words
+            const wordsContainer = document.getElementById('wordsContainer');
+            wordsContainer.innerHTML = '';
+            
+            item.words.forEach((word, wordIndex) => {
+                const wordCard = document.createElement('div');
+                wordCard.className = 'word-card';
+                wordCard.innerHTML = `
+                    <span class="word-emoji">${word.emoji}</span>
+                    <div class="word-urdu">${word.urdu}</div>
+                    <div class="word-english">${word.english}</div>
+                    <div class="word-meaning">${word.meaning}</div>
+                    <button class="word-sound-btn" onclick="playWordSound(event, ${wordIndex})">🔊</button>
+                `;
+                wordsContainer.appendChild(wordCard);
+            });
+
+            // Update navigation
+            updateNavigation();
+
+            // Mark as completed if not already
+            if (!completedLetters.has(index)) {
+                completedLetters.add(index);
+                totalStars += 1;
+                updateProgress();
+                saveProgress();
+                
+                // Add star to card
+                const cards = document.querySelectorAll('.letter-card');
+                cards[index].classList.add('completed');
+                
+                // Celebrate
+                celebrate();
+            }
+
+            // Show modal
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.add('active');
+
+            // Play letter sound
+            setTimeout(() => playLetterSound(), 500);
+        }
+
+        // Close Modal
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.classList.remove('active');
+            document.getElementById('letterWave').classList.add('hidden');
+        }
+
+        // Update Navigation Arrows
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevLetter');
+            const nextBtn = document.getElementById('nextLetter');
+            
+            prevBtn.disabled = currentLetterIndex === 0;
+            nextBtn.disabled = currentLetterIndex === urduAlphabet.length - 1;
+            
+            prevBtn.classList.toggle('disabled', currentLetterIndex === 0);
+            nextBtn.classList.toggle('disabled', currentLetterIndex === urduAlphabet.length - 1);
+        }
+
+        // Navigate Letters
+        function navigateLetter(direction) {
+            const newIndex = currentLetterIndex + direction;
+            if (newIndex >= 0 && newIndex < urduAlphabet.length) {
+                // Update modal content
+                const item = urduAlphabet[newIndex];
+                document.getElementById('modalLetter').textContent = item.letter;
+                document.getElementById('modalLetterName').textContent = item.name;
+                
+                // Render words
+                const wordsContainer = document.getElementById('wordsContainer');
+                wordsContainer.innerHTML = '';
+                
+                item.words.forEach((word, wordIndex) => {
+                    const wordCard = document.createElement('div');
+                    wordCard.className = 'word-card';
+                    wordCard.innerHTML = `
+                        <span class="word-emoji">${word.emoji}</span>
+                        <div class="word-urdu">${word.urdu}</div>
+                        <div class="word-english">${word.english}</div>
+                        <div class="word-meaning">${word.meaning}</div>
+                        <button class="word-sound-btn" onclick="playWordSound(event, ${wordIndex})">🔊</button>
+                    `;
+                    wordsContainer.appendChild(wordCard);
+                });
+
+                currentLetterIndex = newIndex;
+                updateNavigation();
+
+                // Check completion and play sound
+                if (!completedLetters.has(newIndex)) {
+                    completedLetters.add(newIndex);
+                    totalStars += 1;
+                    updateProgress();
+                    saveProgress();
+                    
+                    const cards = document.querySelectorAll('.letter-card');
+                    cards[newIndex].classList.add('completed');
+                    celebrate();
+                }
+
+                playLetterSound();
+            }
+        }
+
+        // Update Progress
+        function updateProgress() {
+            document.getElementById('starCount').textContent = totalStars;
+            document.getElementById('progressText').textContent = `${totalStars} / ${urduAlphabet.length}`;
+            document.getElementById('progressBar').style.width = `${(totalStars / urduAlphabet.length) * 100}%`;
+        }
+
+        // Play Letter Sound
+        function playLetterSound() {
+            if (!soundEnabled) return;
+            
+            const item = urduAlphabet[currentLetterIndex];
+            const wave = document.getElementById('letterWave');
+            wave.classList.remove('hidden');
+            
+            // Use speech synthesis
+            const utterance = new SpeechSynthesisUtterance(item.name);
+            utterance.lang = 'ur-PK';
+            utterance.rate = 0.7;
+            
+            utterance.onend = () => {
+                wave.classList.add('hidden');
+            };
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        // Play Word Sound
+        function playWordSound(event, wordIndex) {
+            event.stopPropagation();
+            if (!soundEnabled) return;
+            
+            const item = urduAlphabet[currentLetterIndex];
+            const word = item.words[wordIndex];
+            
+            // Add bounce animation to the card
+            const card = event.target.closest('.word-card');
+            card.classList.add('bounce');
+            setTimeout(() => card.classList.remove('bounce'), 600);
+            
+            // Use speech synthesis
+            const utterance = new SpeechSynthesisUtterance(`${item.letter} سے ${word.english}`);
+            utterance.lang = 'ur-PK';
+            utterance.rate = 0.6;
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        // Celebrate Function
+        function celebrate() {
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.add('active');
+            createConfetti();
+            
+            setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 1500);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            
+            const colors = ['#F59E0B', '#EC4899', '#06B6D4', '#10B981', '#8B5CF6'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 4000);
+        }
+
+        // Save Progress to LocalStorage
+        function saveProgress() {
+            localStorage.setItem('urduStars', totalStars.toString());
+            localStorage.setItem('urduCompleted', Array.from(completedLetters).join(','));
+        }
+
+        // Load Progress from LocalStorage
+        function loadProgress() {
+            const savedStars = localStorage.getItem('urduStars');
+            const savedCompleted = localStorage.getItem('urduCompleted');
+            
+            if (savedStars) {
+                totalStars = parseInt(savedStars);
+            }
+            
+            if (savedCompleted) {
+                completedLetters = new Set(savedCompleted.split(',').map(Number));
+                
+                // Update UI
+                completedLetters.forEach(index => {
+                    const cards = document.querySelectorAll('.letter-card');
+                    if (cards[index]) {
+                        cards[index].classList.add('completed');
+                    }
+                });
+            }
+            
+            updateProgress();
+        }
+
+        // Toggle Sound
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggle');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // Speak Welcome Message
+        function speak(text) {
+            if (soundEnabled) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ur-PK';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeModal();
+            });
+            document.getElementById('prevLetter').addEventListener('click', () => navigateLetter(-1));
+            document.getElementById('nextLetter').addEventListener('click', () => navigateLetter(1));
+            document.getElementById('soundToggle').addEventListener('click', toggleSound);
+            document.getElementById('infoBtn').addEventListener('click', () => {
+                alert('🌟 ستارے والا تعلیم - ہدایات:\n\n1. کسی بھی حرف پر کلک کریں\n2. حرف کی آواز سنیں\n3. الفاظ دیکھیں اور سیکھیں\n4. ہر حرف پر ⭐ حاصل کریں\n\nLearn: Click any letter to hear it and learn words!');
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!document.getElementById('modalOverlay').classList.contains('active')) return;
+                
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') navigateLetter(-1);
+                if (e.key === 'ArrowRight') navigateLetter(1);
+                if (e.key === ' ') { e.preventDefault(); playLetterSound(); }
+            });
+        }
+
+        // Keyboard shortcut info
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '?' && !e.shiftKey) {
+                alert('🌟 Keyboard Shortcuts:\n\n← → : Navigate between letters\nSpace : Play letter sound\nEscape : Close modal\n\nاردو حروف کے لیے:\n← → : حروف میں جانے کے لیے\nSpace : حرف کی آواز سننے کے لیے\nEscape : بند کرنے کے لیے');
+            }
+        });
+    </script>
+</body>
+</html>
